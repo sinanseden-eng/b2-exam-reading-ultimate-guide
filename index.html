@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 First Reading Strategy Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Tab Animation */
+        .tab-content {
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Part 5 Specific Styles */
+        .serif-text {
+            font-family: 'Merriweather', serif;
+            line-height: 1.8;
+        }
+        .highlight-blue { background-color: #dbeafe; border-bottom: 2px solid #3b82f6; }
+        .highlight-green { background-color: #dcfce7; border-bottom: 2px solid #22c55e; }
+        .highlight-yellow { background-color: #fef9c3; border-bottom: 2px solid #eab308; }
+        .highlight-purple { background-color: #f3e8ff; border-bottom: 2px solid #a855f7; }
+        .highlight-pink { background-color: #fce7f3; border-bottom: 2px solid #ec4899; }
+        .highlight-orange { background-color: #ffedd5; border-bottom: 2px solid #f97316; }
+
+        .answer-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .answer-panel.open {
+            max-height: 1000px;
+        }
+        .option-card {
+            transition: all 0.2s;
+        }
+        .option-card:hover {
+            transform: translateX(5px);
+        }
+        
+        /* Generic Highlight Box for other parts */
+        .highlight-box {
+            border-left: 4px solid;
+            transition: transform 0.2s;
+        }
+        .highlight-box:hover {
+            transform: translateX(4px);
+        }
+
+        /* Custom Scrollbar for Text Column */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Part 6 Side-by-Side */
+        .gap-box {
+            background-color: #e5e7eb;
+            color: #4b5563;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px dashed #9ca3af;
+        }
+        
+        /* Distractor Styles */
+        .distractor-text {
+            text-decoration: line-through;
+            color: #ef4444;
+            opacity: 0.7;
+        }
+        .explanation-text {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+            margin-left: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white shadow-xl">
+        <div class="max-w-6xl mx-auto px-6 py-10">
+            <div class="flex items-center space-x-4 mb-4">
+                <i class="fas fa-graduation-cap text-4xl text-yellow-400"></i>
+                <h1 class="text-3xl md:text-5xl font-bold tracking-tight">B2 First Reading Masterclass</h1>
+            </div>
+            <p class="text-blue-100 text-lg md:text-xl max-w-2xl leading-relaxed">
+                A unified strategy guide for the Reading & Use of English paper. Master Parts 5, 6, and 7 with proven techniques.
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6">
+            <nav class="flex space-x-8 overflow-x-auto" aria-label="Tabs">
+                <button onclick="openTab('part5')" id="tab-part5" class="tab-btn active whitespace-nowrap py-4 px-1 border-b-2 border-blue-600 font-bold text-blue-700 text-sm md:text-base hover:text-blue-800 transition-colors">
+                    Part 5: Multiple Choice
+                </button>
+                <button onclick="openTab('part6')" id="tab-part6" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 border-transparent font-medium text-gray-500 text-sm md:text-base hover:text-gray-700 hover:border-gray-300 transition-colors">
+                    Part 6: Gapped Text
+                </button>
+                <button onclick="openTab('part7')" id="tab-part7" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 border-transparent font-medium text-gray-500 text-sm md:text-base hover:text-gray-700 hover:border-gray-300 transition-colors">
+                    Part 7: Multiple Matching
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-6 py-12 flex-grow">
+
+        <!-- PART 5: Multiple Choice -->
+        <div id="part5" class="tab-content active">
+            
+            <!-- Strategy Cards -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-500 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-xl font-bold mb-4">1</div>
+                    <h3 class="font-bold text-lg mb-2">Skim for Gist</h3>
+                    <p class="text-gray-600 text-sm">Read the title and text quickly (2 mins) to understand the tone and structure. Ignore the questions initially.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-purple-500 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 text-xl font-bold mb-4">2</div>
+                    <h3 class="font-bold text-lg mb-2">Block the Options</h3>
+                    <p class="text-gray-600 text-sm">Read the question stem but <strong>cover A-D</strong>. Find the answer in the text first to avoid being tricked by distractors.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-green-500 hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xl font-bold mb-4">3</div>
+                    <h3 class="font-bold text-lg mb-2">Eliminate & Verify</h3>
+                    <p class="text-gray-600 text-sm">Don't just pick the right one. Actively find evidence to prove why the other 3 are wrong.</p>
+                </div>
+            </section>
+
+            <!-- Video Masterclass Section -->
+            <section class="mb-12">
+                <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                    <div class="grid md:grid-cols-2 gap-0">
+                        <div class="p-8 md:p-12 flex flex-col justify-center">
+                            <span class="text-blue-400 font-bold tracking-wider uppercase text-sm mb-2">Video Masterclass</span>
+                            <h2 class="text-3xl font-bold text-white mb-4">How to Answer Part 5</h2>
+                            <p class="text-slate-300 mb-6">Join the MinaBrothers for a complete action plan. Watch as they break down a real exam example step-by-step to boost your confidence.</p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center text-slate-300">
+                                    <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3"><i class="fas fa-play"></i></span>
+                                    <span>7-Step Action Plan</span>
+                                </li>
+                                <li class="flex items-center text-slate-300">
+                                    <span class="bg-green-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3"><i class="fas fa-check"></i></span>
+                                    <span>Distractor Analysis</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=8XbkYSwM0iI" target="_blank" class="relative h-64 md:h-auto bg-slate-800 group overflow-hidden block">
+                            <img src="https://img.youtube.com/vi/8XbkYSwM0iI/maxresdefault.jpg" alt="Video Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-300">
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+                                <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 mb-3">
+                                    <i class="fas fa-play text-2xl pl-1"></i>
+                                </div>
+                                <span class="font-bold tracking-wide uppercase text-sm drop-shadow-md">Watch on YouTube</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Analysis Section -->
+            <section id="analysis" class="mb-12">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">Case Study: "The Original Olympic Hero"</h2>
+                    <div class="hidden md:flex items-center space-x-2 text-sm text-gray-500">
+                        <span class="w-3 h-3 bg-blue-100 border border-blue-300 rounded-full"></span>
+                        <span>Text Highlight</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-8 items-start">
+                    <!-- TEXT COLUMN (Sticky on Desktop) -->
+                    <div class="lg:w-1/2 lg:sticky lg:top-24">
+                        <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                            <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                                <span class="font-bold text-gray-700">Source Text</span>
+                                <span class="text-xs text-gray-400">Scroll to read</span>
+                            </div>
+                            <div class="p-6 h-[600px] overflow-y-auto custom-scrollbar leading-relaxed text-gray-700 serif-text relative" id="source-text">
+                                <p class="mb-4">In what is probably the first memorable sporting action photo, we see a tiny man with a moustache, bent backwards, eyes closing in exhaustion, a handkerchief slipping off his head, surrounded by officials as he finishes the marathon at the London Olympics of 1908. The man was Dorando Pietri, an Italian baker. In many ways, this was the beginning of global media coverage for big sporting events, and Pietri became the first global sporting celebrity.</p>
+                                <p class="mb-4">Early last century, when Pietri began running in his home town of Carpi in northern Italy, the ancient Greek idea of the marathon race was just being rediscovered. The course for the London Games was set by Britain's Queen Alexandra, who decided that for her grandchildren's convenience the race should start beneath the nursery window at their home, Windsor Castle. <span id="text-q31" class="transition-colors duration-500">The finish line in London's White City stadium was 26 miles and 385 yards away which remains the marathon's official distance today.</span></p>
+                                <p class="mb-4">Back then, the best preparation for running a marathon was believed to be steak for breakfast. <span id="text-q32" class="transition-colors duration-500">Pietri had also taken a chemical called strychnine - today typically used in rat poison - in the mistaken belief that it would improve his performance.</span> By the time he approached White City he understandably felt a little unwell. He later recalled seeing 'a grey mass in front', which proved to be the stadium. He added, 'After that, I remember little.'</p>
+                                <p class="mb-4">It soon became obvious that Pietri was struggling. <span id="text-q33" class="transition-colors duration-500">He began running the wrong way around the track. When officials pointed <strong>this</strong> out to him</span>, he fell over. He got up, then collapsed again. Arthur Conan Doyle, creator of Sherlock Holmes, was watching from a few metres away, reporting for the Daily Mail. <span id="text-q34" class="transition-colors duration-500">He wrote: 'It is horrible, and yet fascinating, this struggle between a set purpose and an utterly exhausted frame.'</span></p>
+                                <p class="mb-4">The crowd including Queen Alexandra began urging the officials to help Pietri. Pietri kept collapsing, but eventually they practically pushed him across the finish line. Conan Doyle was impressed: 'No ancient Roman had known how to accept the laurels of victory better than Pietri.' Seconds after Pietri, the American runner Johnny Hayes, a sales clerk at Bloomingdale's department store in New York, trotted over the line. Quite naturally, Hayes pointed out that Pietri had been helped, which was against the rules. After much debate, Hayes was declared the winner. Pietri fell unconscious, and several newspapers prematurely reported his death.</p>
+                                <p class="mb-4"><span id="text-q35" class="transition-colors duration-500">There is no celebrity without mass media. If you could choose anyone on earth to write up your drama in 1908, it would be Conan Doyle in the Daily Mail... Newspapers around the world reprinted Conan Doyle's article. He also started a collection to help Pietri set up his own bakery. Throw in the startling action picture by an unknown photographer, and Pietri's story went global.</span></p>
+                                <p class="mb-4">What moved the world in 1908 was the sight of an ordinary man attempting something extraordinary. Nowadays people dressed in Donald Duck costumes run double marathons for charity, but in 1908 completing a marathon was considered an almost superhuman feat. To my mind, that distinguishes Pietri from the Olympic heroes of today. Most of them have lived since childhood in a higher realm of top-performance sport. They are better prepared than Pietri in every way, but <span id="text-q36" class="transition-colors duration-500">it is much easier to see ourselves in him.</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QUESTIONS COLUMN -->
+                    <div class="lg:w-1/2 space-y-4">
+                        <!-- Questions 31-36 -->
+                         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                            <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q31', 'highlight-blue')">
+                                <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">31.</span> The length of the modern marathon race</h3>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q31"></i>
+                            </div>
+                            <div id="panel-q31" class="answer-panel bg-gray-50 border-t border-gray-100">
+                                <div class="p-5 space-y-3">
+                                    <div class="space-y-2 mb-4">
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">A</span> was based on measurements used in ancient games.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">B</span> used to be changed quite often at the Olympic Games.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> used to be much longer than it is in the current Games.</div>
+                                        <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> D</span> was originally fixed at the 1908 London Olympic Games.</div>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                        <p class="font-bold mb-1">Detailed Explanation:</p>
+                                        <p>The text states the distance was set to 26 miles 385 yards for the London Games and "remains the marathon's official distance today."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Question 32 -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                            <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q32', 'highlight-green')">
+                                <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">32.</span> In the third paragraph, the writer suggests that Pietri's preparation</h3>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q32"></i>
+                            </div>
+                            <div id="panel-q32" class="answer-panel bg-gray-50 border-t border-gray-100">
+                                <div class="p-5 space-y-3">
+                                    <div class="space-y-2 mb-4">
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">A</span> had ignored expert advice.</div>
+                                        <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> B</span> hadn't really been appropriate.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> had been interrupted by illness.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> had not involved running the course itself.</div>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                        <p class="font-bold mb-1">Detailed Explanation:</p>
+                                        <p>The text mentions he ate steak and took rat poison in a "mistaken belief" it would help, suggesting it was not appropriate.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Question 33 -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                            <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q33', 'highlight-yellow')">
+                                <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">33.</span> The word 'this' in line 18 refers to</h3>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q33"></i>
+                            </div>
+                            <div id="panel-q33" class="answer-panel bg-gray-50 border-t border-gray-100">
+                                <div class="p-5 space-y-3">
+                                    <div class="space-y-2 mb-4">
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">A</span> Pietri's state of health.</div>
+                                        <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> B</span> an error which Pietri made.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> an attempt to give Pietri first aid.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> the correct direction in which Pietri should run.</div>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                        <p class="font-bold mb-1">Detailed Explanation:</p>
+                                        <p>Officials pointed "this" out after he began "running the wrong way," which is an error.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Question 34 -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                            <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q34', 'highlight-purple')">
+                                <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">34.</span> What impressed Conan Doyle about the end of the race?</h3>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q34"></i>
+                            </div>
+                            <div id="panel-q34" class="answer-panel bg-gray-50 border-t border-gray-100">
+                                <div class="p-5 space-y-3">
+                                    <div class="space-y-2 mb-4">
+                                        <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> A</span> Pietri's determination to finish it.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">B</span> Pietri's willingness to accept defeat.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> The way Pietri was helped to complete it.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> The respect which Pietri showed for the rules.</div>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                        <p class="font-bold mb-1">Detailed Explanation:</p>
+                                        <p>Doyle described the "struggle between a set purpose and an utterly exhausted frame," highlighting determination.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 35 -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                            <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q35', 'highlight-pink')">
+                                <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">35.</span> What does the writer suggest in the sixth paragraph?</h3>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q35"></i>
+                            </div>
+                            <div id="panel-q35" class="answer-panel bg-gray-50 border-t border-gray-100">
+                                <div class="p-5 space-y-3">
+                                    <div class="space-y-2 mb-4">
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">A</span> Conan Doyle felt that he had treated Pietri badly.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">B</span> Pietri didn't approve of what was written about him.</div>
+                                        <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> C</span> Pietri benefitted from the fact that Conan Doyle was famous.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> The photograph of Pietri was more important than the newspaper article.</div>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                        <p class="font-bold mb-1">Detailed Explanation:</p>
+                                        <p>Newspapers "reprinted Conan Doyle's article" and "Pietri's story went global," showing he benefitted from Doyle's fame.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 36 -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                            <div class="p-5 cursor-pointer hover:bg-gray-50 flex justify-between items-center" onclick="toggleAnswer('q36', 'highlight-orange')">
+                                <h3 class="font-bold text-lg"><span class="text-blue-600 mr-2">36.</span> In the final paragraph, the writer expresses</h3>
+                                <i class="fas fa-chevron-down text-gray-400 transition-transform" id="icon-q36"></i>
+                            </div>
+                            <div id="panel-q36" class="answer-panel bg-gray-50 border-t border-gray-100">
+                                <div class="p-5 space-y-3">
+                                    <div class="space-y-2 mb-4">
+                                        <div class="option-card p-3 rounded bg-green-50 border border-green-400 text-green-800"><span class="font-bold mr-2"><i class="fas fa-check-circle"></i> A</span> admiration for Pietri's attempt at the marathon.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">B</span> surprise that Pietri attracted so much media attention.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">C</span> doubts about the commitment of some modern athletes.</div>
+                                        <div class="option-card p-3 rounded bg-white border border-gray-200 opacity-50"><span class="font-bold mr-2">D</span> disappointment with the way modern marathons are organised.</div>
+                                    </div>
+                                    <div class="bg-blue-50 p-4 rounded-lg text-sm text-blue-800">
+                                        <p class="font-bold mb-1">Detailed Explanation:</p>
+                                        <p>The writer admires the "ordinary man attempting something extraordinary" and notes it's "easier to see ourselves in him."</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PART 6: Gapped Text (UPDATED WITH DISTRACTORS) -->
+        <div id="part6" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-purple-50 px-8 py-6 border-b border-purple-100 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-purple-900">Gapped Text Strategy</h2>
+                        <p class="text-purple-700 text-sm mt-1">Understanding cohesion, coherence, text structure, and global meaning.</p>
+                    </div>
+                    <span class="hidden md:block bg-purple-200 text-purple-800 px-3 py-1 rounded-full text-xs font-bold">6 Questions</span>
+                </div>
+
+                <!-- Video Masterclass Section (Part 6) -->
+                <section class="mt-8 px-8">
+                    <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                        <div class="grid md:grid-cols-2 gap-0">
+                            <div class="p-8 md:p-12 flex flex-col justify-center">
+                                <span class="text-purple-400 font-bold tracking-wider uppercase text-sm mb-2">Video Masterclass</span>
+                                <h2 class="text-3xl font-bold text-white mb-4">Gapped Text Masterclass</h2>
+                                <p class="text-slate-300 mb-6">Master the Gapped Text task with this comprehensive guide on text structure and coherence.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center text-slate-300">
+                                        <span class="bg-purple-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3"><i class="fas fa-play"></i></span>
+                                        <span>Reference Words</span>
+                                    </li>
+                                    <li class="flex items-center text-slate-300">
+                                        <span class="bg-pink-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3"><i class="fas fa-check"></i></span>
+                                        <span>Text Cohesion</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <a href="https://www.youtube.com/watch?v=a3x1H10G-Bg" target="_blank" class="relative h-64 md:h-auto bg-slate-800 group overflow-hidden block">
+                                <img src="https://img.youtube.com/vi/a3x1H10G-Bg/maxresdefault.jpg" alt="Video Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-300">
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+                                    <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 mb-3">
+                                        <i class="fas fa-play text-2xl pl-1"></i>
+                                    </div>
+                                    <span class="font-bold tracking-wide uppercase text-sm drop-shadow-md">Watch on YouTube</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="p-8 space-y-8">
+                    <!-- Intro -->
+                    <div class="prose max-w-none text-gray-600 mb-6">
+                        <p>This part tests your understanding of how a text is built. You must put 6 removed sentences back into the correct gaps. Let's look at a live breakdown using a text about the <strong>"Guinness Commercial"</strong>.</p>
+                    </div>
+
+                    <!-- Live Analysis Cards (UPDATED SIDE-BY-SIDE) -->
+                    <div class="space-y-8">
+                        
+                        <!-- Technique 1: Reference Words -->
+                        <div class="border border-purple-200 rounded-xl overflow-hidden shadow-sm">
+                             <div class="bg-purple-100 px-6 py-3 border-b border-purple-200">
+                                <h3 class="font-bold text-purple-900"><span class="bg-purple-600 text-white w-6 h-6 inline-flex items-center justify-center rounded-full text-xs mr-2">1</span>Technique: Reference Words</h3>
+                                <p class="text-xs text-purple-700">Pronouns (Their, It, He) must link to something mentioned immediately before.</p>
+                             </div>
+                             <div class="grid md:grid-cols-2">
+                                 <!-- Left: The Text -->
+                                 <div class="bg-white p-6 border-b md:border-b-0 md:border-r border-gray-200">
+                                     <h5 class="text-xs font-bold text-gray-400 uppercase mb-3 tracking-wide">The Text</h5>
+                                     <p class="text-gray-700 text-sm leading-relaxed">
+                                         "Many of the most expensive commercials ever made are those in which an A-list celebrity flashes a beautiful smile at the cameras. <span class="gap-box">[ GAP ]</span> <span class="bg-yellow-200 px-1 rounded font-bold text-purple-900">Their</span> recent television advertisement, the most expensive in British history, cost ten million pounds, and it features villagers from Argentina."
+                                     </p>
+                                     <div class="mt-4 p-3 bg-red-50 text-red-700 text-xs rounded border border-red-100">
+                                         <i class="fas fa-question-circle mr-1"></i> <strong>Clue:</strong> Who does "Their" refer to? It's not the "A-list celebrity" (singular). We need a company or group.
+                                     </div>
+                                 </div>
+                                 <!-- Right: The Answer -->
+                                 <div class="bg-purple-50 p-6 flex flex-col justify-center">
+                                     <h5 class="text-xs font-bold text-purple-400 uppercase mb-3 tracking-wide">The Missing Sentence (G)</h5>
+                                     <div class="bg-white p-4 rounded shadow-sm border border-purple-100 mb-3">
+                                         <p class="text-purple-900 font-bold text-sm">"Not so with the famous Irish drink company <span class="bg-yellow-200 px-1 rounded">Guinness</span>."</p>
+                                         <div class="mt-2 flex items-center text-green-700 text-xs font-medium">
+                                             <i class="fas fa-check-circle mr-1"></i> Correct: "Guinness" (Company) -> "Their"
+                                         </div>
+                                     </div>
+                                     
+                                     <!-- Distractors -->
+                                     <h5 class="text-xs font-bold text-red-400 uppercase mb-2 tracking-wide mt-2">Distractors</h5>
+                                     <ul class="space-y-2 text-sm bg-white p-4 rounded shadow-sm border border-red-100">
+                                         <li>
+                                             <span class="distractor-text">"These were all chosen to suit the town..."</span>
+                                             <p class="explanation-text"><i class="fas fa-times-circle mr-1"></i> Trap: "These" is plural, but "celebrity" is singular.</p>
+                                         </li>
+                                         <li>
+                                             <span class="distractor-text">"The prop department did construct a small version..."</span>
+                                             <p class="explanation-text"><i class="fas fa-times-circle mr-1"></i> Trap: Mentions "work", but no antecedant for "Their".</p>
+                                         </li>
+                                     </ul>
+                                 </div>
+                             </div>
+                        </div>
+
+                        <!-- Technique 2: Lexical Linking -->
+                        <div class="border border-pink-200 rounded-xl overflow-hidden shadow-sm">
+                             <div class="bg-pink-100 px-6 py-3 border-b border-pink-200">
+                                <h3 class="font-bold text-pink-900"><span class="bg-pink-600 text-white w-6 h-6 inline-flex items-center justify-center rounded-full text-xs mr-2">2</span>Technique: Lexical Linking</h3>
+                                <p class="text-xs text-pink-700">Look for synonyms or words that belong to the same specific topic.</p>
+                             </div>
+                             <div class="grid md:grid-cols-2">
+                                 <!-- Left: The Text -->
+                                 <div class="bg-white p-6 border-b md:border-b-0 md:border-r border-gray-200">
+                                     <h5 class="text-xs font-bold text-gray-400 uppercase mb-3 tracking-wide">The Text</h5>
+                                     <p class="text-gray-700 text-sm leading-relaxed">
+                                         "Filming in this location was not without its difficulties. Firstly, being so isolated, it was hard to obtain resources at short notice. The second problem was the <span class="bg-yellow-200 px-1 rounded font-bold text-pink-900">high altitude</span>. <span class="gap-box">[ GAP ]</span> It was also hard working with the villagers who had no experience of film-making."
+                                     </p>
+                                     <div class="mt-4 p-3 bg-red-50 text-red-700 text-xs rounded border border-red-100">
+                                         <i class="fas fa-question-circle mr-1"></i> <strong>Clue:</strong> The sentence before mentions "high altitude". The missing sentence should explain or elaborate on height.
+                                     </div>
+                                 </div>
+                                 <!-- Right: The Answer -->
+                                 <div class="bg-pink-50 p-6 flex flex-col justify-center">
+                                     <h5 class="text-xs font-bold text-pink-400 uppercase mb-3 tracking-wide">The Missing Sentence (D)</h5>
+                                     <div class="bg-white p-4 rounded shadow-sm border border-pink-100 mb-3">
+                                         <p class="text-pink-900 font-bold text-sm">"Iruya is situated <span class="bg-yellow-200 px-1 rounded">3000 metres above sea level</span> and the film crew was not used to working in such conditions."</p>
+                                         <div class="mt-2 flex items-center text-green-700 text-xs font-medium">
+                                             <i class="fas fa-check-circle mr-1"></i> Correct: "High altitude" = "3000 metres"
+                                         </div>
+                                     </div>
+
+                                     <!-- Distractors -->
+                                     <h5 class="text-xs font-bold text-red-400 uppercase mb-2 tracking-wide mt-2">Distractors</h5>
+                                     <ul class="space-y-2 text-sm bg-white p-4 rounded shadow-sm border border-red-100">
+                                         <li>
+                                             <span class="distractor-text">"Getting there involved driving along 48km of dirt roads..."</span>
+                                             <p class="explanation-text"><i class="fas fa-times-circle mr-1"></i> Trap: Mentions location difficulty, but ignores "altitude".</p>
+                                         </li>
+                                         <li>
+                                             <span class="distractor-text">"Then the falling dominoes head out of the room..."</span>
+                                             <p class="explanation-text"><i class="fas fa-times-circle mr-1"></i> Trap: Completely wrong topic (dominoes vs mountains).</p>
+                                         </li>
+                                     </ul>
+                                 </div>
+                             </div>
+                        </div>
+
+                        <!-- Technique 3: Narrative Flow -->
+                        <div class="border border-blue-200 rounded-xl overflow-hidden shadow-sm">
+                             <div class="bg-blue-100 px-6 py-3 border-b border-blue-200">
+                                <h3 class="font-bold text-blue-900"><span class="bg-blue-600 text-white w-6 h-6 inline-flex items-center justify-center rounded-full text-xs mr-2">3</span>Technique: Narrative Flow</h3>
+                                <p class="text-xs text-blue-700">The missing sentence connects the location/action Before to the location/action After.</p>
+                             </div>
+                             <div class="grid md:grid-cols-2">
+                                 <!-- Left: The Text -->
+                                 <div class="bg-white p-6 border-b md:border-b-0 md:border-r border-gray-200">
+                                     <h5 class="text-xs font-bold text-gray-400 uppercase mb-3 tracking-wide">The Text</h5>
+                                     <p class="text-gray-700 text-sm leading-relaxed">
+                                         "The advertisement features a game of dominoes. It begins in a darkened <span class="bg-yellow-200 px-1 rounded font-bold text-blue-900">room</span> where several thousand ordinary dominoes are set up on a specially-designed table. <span class="gap-box">[ GAP ]</span> Dominoes knock over books, which in turn knock <span class="bg-yellow-200 px-1 rounded font-bold text-blue-900">bigger household objects</span> such as suitcases, tyres, pots of paint, oil drums and even cars."
+                                     </p>
+                                     <div class="mt-4 p-3 bg-red-50 text-red-700 text-xs rounded border border-red-100">
+                                         <i class="fas fa-question-circle mr-1"></i> <strong>Clue:</strong> Start: Inside a "room". End: "Bigger objects" (cars/drums). How do we get from a table inside to cars outside?
+                                     </div>
+                                 </div>
+                                 <!-- Right: The Answer -->
+                                 <div class="bg-blue-50 p-6 flex flex-col justify-center">
+                                     <h5 class="text-xs font-bold text-blue-400 uppercase mb-3 tracking-wide">The Missing Sentence (A)</h5>
+                                     <div class="bg-white p-4 rounded shadow-sm border border-blue-100 mb-3">
+                                         <p class="text-blue-900 font-bold text-sm">"Then the falling dominoes head <span class="bg-yellow-200 px-1 rounded">out of the room into the streets</span>, causing progressively larger objects to tumble."</p>
+                                         <div class="mt-2 flex items-center text-green-700 text-xs font-medium">
+                                             <i class="fas fa-check-circle mr-1"></i> Correct: Bridges "room" -> "streets" -> "larger objects"
+                                         </div>
+                                     </div>
+
+                                     <!-- Distractors -->
+                                     <h5 class="text-xs font-bold text-red-400 uppercase mb-2 tracking-wide mt-2">Distractors</h5>
+                                     <ul class="space-y-2 text-sm bg-white p-4 rounded shadow-sm border border-red-100">
+                                         <li>
+                                             <span class="distractor-text">"Added to this was the total of 130 'actors'..."</span>
+                                             <p class="explanation-text"><i class="fas fa-times-circle mr-1"></i> Trap: Adds new info, but breaks the domino sequence.</p>
+                                         </li>
+                                         <li>
+                                             <span class="distractor-text">"These were all chosen to suit the town..."</span>
+                                             <p class="explanation-text"><i class="fas fa-times-circle mr-1"></i> Trap: "These" refers to objects/people, but doesn't fit the action.</p>
+                                         </li>
+                                     </ul>
+                                 </div>
+                             </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Final Check -->
+                    <div class="bg-indigo-900 text-white p-6 rounded-xl mt-6">
+                        <h4 class="font-bold mb-2"><i class="fas fa-magic mr-2"></i>The Golden Rule</h4>
+                        <p class="text-sm text-indigo-200">Always read the whole text again with your answers filled in. If the story jumps or feels "bumpy", check that gap again!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PART 7: Multiple Matching (UPDATED WITH NEW CONTENT & VIDEO) -->
+        <div id="part7" class="tab-content">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mb-8">
+                <div class="bg-teal-50 px-8 py-6 border-b border-teal-100 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-teal-900">Multiple Matching Strategy</h2>
+                        <p class="text-teal-700 text-sm mt-1">Your simple, effective strategy to find information quickly and ace the exam!</p>
+                    </div>
+                    <span class="hidden md:block bg-teal-200 text-teal-800 px-3 py-1 rounded-full text-xs font-bold">10 Questions</span>
+                </div>
+            </div>
+
+            <!-- Video Masterclass Section (Part 7) -->
+            <section class="mt-8 mb-8 px-8">
+                <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+                    <div class="grid md:grid-cols-2 gap-0">
+                        <div class="p-8 md:p-12 flex flex-col justify-center">
+                            <span class="text-teal-400 font-bold tracking-wider uppercase text-sm mb-2">Video Masterclass</span>
+                            <h2 class="text-3xl font-bold text-white mb-4">Multiple Matching Masterclass</h2>
+                            <p class="text-slate-300 mb-6">Learn how to scan quickly and spot paraphrases with this expert guide.</p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center text-slate-300">
+                                    <span class="bg-teal-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3"><i class="fas fa-play"></i></span>
+                                    <span>Scanning Techniques</span>
+                                </li>
+                                <li class="flex items-center text-slate-300">
+                                    <span class="bg-teal-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3"><i class="fas fa-check"></i></span>
+                                    <span>Keyword Spotting</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=KsFuIr7FcaE" target="_blank" class="relative h-64 md:h-auto bg-slate-800 group overflow-hidden block">
+                            <img src="https://img.youtube.com/vi/KsFuIr7FcaE/maxresdefault.jpg" alt="Video Thumbnail" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-300">
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+                                <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 mb-3">
+                                    <i class="fas fa-play text-2xl pl-1"></i>
+                                </div>
+                                <span class="font-bold tracking-wide uppercase text-sm drop-shadow-md">Watch on YouTube</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Steps Container -->
+            <div class="space-y-6">
+                
+                <!-- Step 1 -->
+                <div class="bg-white rounded-xl shadow-md border-l-4 border-teal-500 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 bg-teal-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">1</div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Read the Questions First</h3>
+                            <div class="bg-blue-50 p-4 rounded-lg mb-4 border border-blue-100">
+                                <p class="text-gray-700">🎯 <strong>Your most important mission!</strong> Don't read the article yet. Read the questions to know exactly what you're looking for. Underline the key words.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <h4 class="font-bold text-gray-700 mb-2"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>Example in Action:</h4>
+                                <p class="text-gray-600 mb-2"><strong>Question:</strong> "Which section mentions the relationship between <span class="bg-yellow-200 px-1 rounded">employee salaries</span> and the <span class="bg-yellow-200 px-1 rounded">final cost</span> of a product?"</p>
+                                <p class="text-sm text-green-700 font-medium"><i class="fas fa-check mr-1"></i> Focus on "employee salaries" and "final cost".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-xl shadow-md border-l-4 border-purple-500 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 bg-purple-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">2</div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Scan, Don't Read Deeply (At First)</h3>
+                            <div class="bg-purple-50 p-4 rounded-lg mb-4 border border-purple-100">
+                                <p class="text-gray-700">👀 <strong>Speed is key!</strong> Scan the sections quickly, looking only for your keywords. Your goal is just to find the <em>location</em> of the answer.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <h4 class="font-bold text-gray-700 mb-2"><i class="fas fa-search text-purple-500 mr-2"></i>Scanning in Action:</h4>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="bg-white p-3 rounded border border-gray-200">
+                                        <p class="text-xs text-gray-500 font-bold uppercase mb-1">Keywords</p>
+                                        <p class="text-sm">employee salaries, final cost</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded border border-gray-200">
+                                        <p class="text-xs text-gray-500 font-bold uppercase mb-1">Text Match</p>
+                                        <p class="text-sm">"low wages" ... "increase in production costs"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-xl shadow-md border-l-4 border-pink-500 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 bg-pink-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">3</div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Watch for Paraphrasing</h3>
+                            <div class="bg-pink-50 p-4 rounded-lg mb-4 border border-pink-100">
+                                <p class="text-gray-700">🧠 <strong>Think like the examiner!</strong> The text will almost never use the exact same words. Look for synonyms.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <h4 class="font-bold text-gray-700 mb-2"><i class="fas fa-sync-alt text-pink-500 mr-2"></i>Paraphrasing Example:</h4>
+                                <p class="text-gray-600 mb-2"><strong>Question:</strong> "government action... to influence purchasing habits"</p>
+                                <p class="text-gray-600 mb-2"><strong>Text:</strong> "Taxes might go up... to discourage you from buying things"</p>
+                                <p class="text-sm text-green-700 font-medium"><i class="fas fa-check mr-1"></i> "Taxes" = Government Action. "Discourage buying" = Influence habits.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white rounded-xl shadow-md border-l-4 border-orange-500 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 bg-orange-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">4</div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Match and Confirm</h3>
+                            <div class="bg-orange-50 p-4 rounded-lg mb-4 border border-orange-100">
+                                <p class="text-gray-700">✔️ <strong>Double-check your evidence!</strong> Does it *really* mean the same thing? If yes, you've found your answer!</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <p class="text-gray-600 mb-1"><strong>Q:</strong> "natural event... impacted... electronic devices?"</p>
+                                <p class="text-gray-600"><strong>Text:</strong> "earthquakes... shortage of... high-tech gadgets"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-white rounded-xl shadow-md border-l-4 border-cyan-500 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 bg-cyan-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg mr-4">5</div>
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Use Process of Elimination</h3>
+                            <div class="bg-cyan-50 p-4 rounded-lg border border-cyan-100">
+                                <p class="text-gray-700">🤔 <strong>Work smarter!</strong> Answer the sure questions first. Fewer options left = easier guesses for difficult ones.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pro Tips -->
+            <div class="mt-8 bg-gradient-to-r from-teal-600 to-emerald-600 text-white rounded-2xl p-8 shadow-xl">
+                 <h3 class="text-2xl font-bold mb-6 text-center"><i class="fas fa-trophy mr-2"></i>Pro Tips for Success</h3>
+                 <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                        <h4 class="font-bold mb-2"><i class="fas fa-bolt text-yellow-300 mr-2"></i>Speed Reading</h4>
+                        <p class="text-sm text-emerald-50">Don't get stuck on difficult words. Keep scanning for your keywords!</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                        <h4 class="font-bold mb-2"><i class="fas fa-bullseye text-red-300 mr-2"></i>Stay Focused</h4>
+                        <p class="text-sm text-emerald-50">Only look for what the question asks. Ignore irrelevant info.</p>
+                    </div>
+                    <div class="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                        <h4 class="font-bold mb-2"><i class="fas fa-star text-purple-300 mr-2"></i>Practice</h4>
+                        <p class="text-sm text-emerald-50">The more you practice this strategy, the faster you'll become!</p>
+                    </div>
+                 </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="font-semibold text-gray-200 mb-2">B2 First Strategy Guide</p>
+            <p class="text-sm">Compiled for student success. Good luck with your exam!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Handling
+        function openTab(tabName) {
+            var i, tabContent, tabBtn;
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            tabBtn = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tabBtn.length; i++) {
+                tabBtn[i].className = tabBtn[i].className.replace(" border-blue-600 text-blue-700 font-bold", " border-transparent text-gray-500 font-medium");
+                tabBtn[i].className += " hover:text-gray-700 hover:border-gray-300";
+            }
+            document.getElementById(tabName).classList.add("active");
+            const activeBtn = document.getElementById("tab-" + tabName);
+            activeBtn.className = "tab-btn active whitespace-nowrap py-4 px-1 border-b-2 border-blue-600 font-bold text-blue-700 text-sm md:text-base transition-colors";
+        }
+
+        // Part 5 Accordion Handling
+        function toggleAnswer(questionId, highlightClass) {
+            const panel = document.getElementById(`panel-${questionId}`);
+            const isOpen = panel.classList.contains('open');
+            const icon = document.getElementById(`icon-${questionId}`);
+            const textSpan = document.getElementById(`text-${questionId}`);
+            
+            // Close all
+            document.querySelectorAll('.answer-panel').forEach(p => p.classList.remove('open'));
+            document.querySelectorAll('.fa-chevron-down').forEach(i => i.style.transform = 'rotate(0deg)');
+            
+            // Reset highlights
+            const allHighlights = ['highlight-blue', 'highlight-green', 'highlight-yellow', 'highlight-purple', 'highlight-pink', 'highlight-orange'];
+            document.querySelectorAll('[id^="text-q"]').forEach(span => {
+                allHighlights.forEach(cls => span.classList.remove(cls));
+            });
+
+            // Open clicked
+            if (!isOpen) {
+                panel.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+                if (textSpan) {
+                    textSpan.classList.add(highlightClass);
+                    if (window.innerWidth < 1024) {
+                        textSpan.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
